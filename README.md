@@ -8,7 +8,6 @@ I built a local lab to investigate a question an IT team might face: if an order
 
 In two of the three experiments, the server returned `HTTP 200 OK`. The healthy service reported `"status":"ok"`, while the degraded service reported `"status":"degraded"`. Reading the response body changed the diagnosis even though the HTTP status stayed the same.
 
-[Read the Milestone 2 report](Nikhil_Varghese_Milestone_2/Milestone_2_Result_and_Analysis.pdf) · [View the diagnostic skill](Nikhil_Varghese_Milestone_2/.agents/skills/diagnose-order-entry/SKILL.md) · [Browse the evidence](Nikhil_Varghese_Milestone_2/evidence/)
 
 ## Test results
 
