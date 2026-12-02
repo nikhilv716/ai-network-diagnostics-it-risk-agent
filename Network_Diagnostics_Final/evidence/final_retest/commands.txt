@@ -1,0 +1,770 @@
+$ node lab/query-dns.cjs
+DNS server 127.0.0.1:15353 | query orders.test. IN A
+orders.test. 30 IN A 127.0.0.1
+
+exit_status=0
+
+$ curl --noproxy * --connect-timeout 2 --max-time 5 --silent --show-error --include --resolve orders.test:8765:127.0.0.1 --write-out 
+http_code=%{http_code}
+ http://orders.test:8765/health
+HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.13.5
+Date: Tue, 01 Dec 2026 10:27:41 GMT
+Content-Type: application/json
+Content-Length: 40
+
+{"status":"ok","service":"order-entry"}
+
+http_code=200
+
+exit_status=0
+
+$ ss -4ltn sport = :8765
+State  Recv-Q Send-Q Local Address:Port Peer Address:Port
+LISTEN 0      0          127.0.0.1:8765      0.0.0.0:*   
+
+exit_status=0
+
+$ /opt/pyvenv/bin/python tools/latency_probe.py --samples 10 --output /mnt/data/Network_Diagnostics_Final/evidence/final_retest/healthy.json
+{
+  "target": "http://orders.test:8765/health (explicit loopback mapping)",
+  "utc": "2026-12-01T10:27:42.277058+00:00",
+  "measurements": [
+    {
+      "tcp_ms": 0.4040400000064892,
+      "headers_ms": 0.8938889999967614,
+      "total_ms": 0.9310850000048276,
+      "http_status": 200,
+      "health": "ok",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.26047299999731877,
+      "headers_ms": 0.6510329999969144,
+      "total_ms": 0.6873979999966195,
+      "http_status": 200,
+      "health": "ok",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.20584099999609862,
+      "headers_ms": 0.5961199999973132,
+      "total_ms": 0.6290199999909873,
+      "http_status": 200,
+      "health": "ok",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.2622460000054616,
+      "headers_ms": 0.7355900000050042,
+      "total_ms": 0.773017000000209,
+      "http_status": 200,
+      "health": "ok",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.23455400000216287,
+      "headers_ms": 0.6427000000002181,
+      "total_ms": 0.6813290000025063,
+      "http_status": 200,
+      "health": "ok",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.20990700001277673,
+      "headers_ms": 0.5352380000118728,
+      "total_ms": 0.564883000009786,
+      "http_status": 200,
+      "health": "ok",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.29822999999851163,
+      "headers_ms": 0.7292909999989661,
+      "total_ms": 0.7922359999952278,
+      "http_status": 200,
+      "health": "ok",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.37469599999440106,
+      "headers_ms": 0.9129689999980428,
+      "total_ms": 1.010977000007074,
+      "http_status": 200,
+      "health": "ok",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.21850999999628584,
+      "headers_ms": 0.5927450000058343,
+      "total_ms": 0.627167000004647,
+      "http_status": 200,
+      "health": "ok",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.25636700000575274,
+      "headers_ms": 0.7370929999979126,
+      "total_ms": 0.8030720000107294,
+      "http_status": 200,
+      "health": "ok",
+      "error": null
+    }
+  ],
+  "summary": {
+    "samples": 10,
+    "completed": 10,
+    "healthy": 10,
+    "errors": 0,
+    "nonhealthy_responses": 0,
+    "median_tcp_ms": 0.25842000000153575,
+    "median_total_ms": 0.7302074999984143,
+    "p95_total_ms": 1.010977000007074
+  },
+  "comparison": null
+}
+
+exit_status=0
+
+$ /opt/pyvenv/bin/python tools/latency_probe.py --samples 10 --output /mnt/data/Network_Diagnostics_Final/evidence/final_retest/healthy_repeat.json --baseline /mnt/data/Network_Diagnostics_Final/evidence/final_retest/healthy.json
+{
+  "target": "http://orders.test:8765/health (explicit loopback mapping)",
+  "utc": "2026-12-01T10:27:43.384871+00:00",
+  "measurements": [
+    {
+      "tcp_ms": 0.47122099999796774,
+      "headers_ms": 0.8972849999935306,
+      "total_ms": 0.9434640000023364,
+      "http_status": 200,
+      "health": "ok",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.28470000000879736,
+      "headers_ms": 0.7083899999997811,
+      "total_ms": 0.7415000000037253,
+      "http_status": 200,
+      "health": "ok",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.2596719999985453,
+      "headers_ms": 0.7431119999949942,
+      "total_ms": 0.772677000000499,
+      "http_status": 200,
+      "health": "ok",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.12684099999660248,
+      "headers_ms": 0.5145270000070923,
+      "total_ms": 0.5435000000062473,
+      "http_status": 200,
+      "health": "ok",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.13573500000063632,
+      "headers_ms": 0.69542999999328,
+      "total_ms": 0.7258560000025227,
+      "http_status": 200,
+      "health": "ok",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.33904199999312823,
+      "headers_ms": 1.0220930000031103,
+      "total_ms": 1.057666999997764,
+      "http_status": 200,
+      "health": "ok",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.31608799999105486,
+      "headers_ms": 0.7244339999914473,
+      "total_ms": 0.7545189999973445,
+      "http_status": 200,
+      "health": "ok",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.24995699999408316,
+      "headers_ms": 0.6231509999992113,
+      "total_ms": 0.6497010000003911,
+      "http_status": 200,
+      "health": "ok",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.3144850000040833,
+      "headers_ms": 0.7210090000029368,
+      "total_ms": 0.7491709999953855,
+      "http_status": 200,
+      "health": "ok",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.28473000000417414,
+      "headers_ms": 0.6826399999937394,
+      "total_ms": 0.7118740000038315,
+      "http_status": 200,
+      "health": "ok",
+      "error": null
+    }
+  ],
+  "summary": {
+    "samples": 10,
+    "completed": 10,
+    "healthy": 10,
+    "errors": 0,
+    "nonhealthy_responses": 0,
+    "median_tcp_ms": 0.28471500000648575,
+    "median_total_ms": 0.7453354999995554,
+    "p95_total_ms": 1.057666999997764
+  },
+  "comparison": {
+    "baseline_median_ms": 0.7302074999984143,
+    "threshold_ms": 50.0,
+    "flags": [],
+    "latency_assessable": true,
+    "note": "Loopback application response time, not WAN RTT or packet loss; DNS bypassed."
+  }
+}
+
+exit_status=0
+
+$ node lab/query-dns.cjs
+DNS server 127.0.0.1:15353 | query orders.test. IN A
+orders.test. 30 IN A 127.0.0.1
+
+exit_status=0
+
+$ curl --noproxy * --connect-timeout 2 --max-time 5 --silent --show-error --include --resolve orders.test:8765:127.0.0.1 --write-out 
+http_code=%{http_code}
+ http://orders.test:8765/health
+curl: (7) Failed to connect to orders.test port 8765 after 0 ms: Could not connect to server
+
+http_code=000
+
+exit_status=7
+
+$ ss -4ltn sport = :8765
+State Recv-Q Send-Q Local Address:Port Peer Address:Port
+
+exit_status=0
+
+$ /opt/pyvenv/bin/python tools/latency_probe.py --samples 10 --output /mnt/data/Network_Diagnostics_Final/evidence/final_retest/stopped.json --baseline /mnt/data/Network_Diagnostics_Final/evidence/final_retest/healthy.json
+{
+  "target": "http://orders.test:8765/health (explicit loopback mapping)",
+  "utc": "2026-12-01T10:27:44.553772+00:00",
+  "measurements": [
+    {
+      "tcp_ms": null,
+      "headers_ms": null,
+      "total_ms": null,
+      "http_status": null,
+      "health": null,
+      "error": "ConnectionRefusedError: [Errno 111] Connection refused"
+    },
+    {
+      "tcp_ms": null,
+      "headers_ms": null,
+      "total_ms": null,
+      "http_status": null,
+      "health": null,
+      "error": "ConnectionRefusedError: [Errno 111] Connection refused"
+    },
+    {
+      "tcp_ms": null,
+      "headers_ms": null,
+      "total_ms": null,
+      "http_status": null,
+      "health": null,
+      "error": "ConnectionRefusedError: [Errno 111] Connection refused"
+    },
+    {
+      "tcp_ms": null,
+      "headers_ms": null,
+      "total_ms": null,
+      "http_status": null,
+      "health": null,
+      "error": "ConnectionRefusedError: [Errno 111] Connection refused"
+    },
+    {
+      "tcp_ms": null,
+      "headers_ms": null,
+      "total_ms": null,
+      "http_status": null,
+      "health": null,
+      "error": "ConnectionRefusedError: [Errno 111] Connection refused"
+    },
+    {
+      "tcp_ms": null,
+      "headers_ms": null,
+      "total_ms": null,
+      "http_status": null,
+      "health": null,
+      "error": "ConnectionRefusedError: [Errno 111] Connection refused"
+    },
+    {
+      "tcp_ms": null,
+      "headers_ms": null,
+      "total_ms": null,
+      "http_status": null,
+      "health": null,
+      "error": "ConnectionRefusedError: [Errno 111] Connection refused"
+    },
+    {
+      "tcp_ms": null,
+      "headers_ms": null,
+      "total_ms": null,
+      "http_status": null,
+      "health": null,
+      "error": "ConnectionRefusedError: [Errno 111] Connection refused"
+    },
+    {
+      "tcp_ms": null,
+      "headers_ms": null,
+      "total_ms": null,
+      "http_status": null,
+      "health": null,
+      "error": "ConnectionRefusedError: [Errno 111] Connection refused"
+    },
+    {
+      "tcp_ms": null,
+      "headers_ms": null,
+      "total_ms": null,
+      "http_status": null,
+      "health": null,
+      "error": "ConnectionRefusedError: [Errno 111] Connection refused"
+    }
+  ],
+  "summary": {
+    "samples": 10,
+    "completed": 0,
+    "healthy": 0,
+    "errors": 10,
+    "nonhealthy_responses": 0,
+    "median_tcp_ms": null,
+    "median_total_ms": null,
+    "p95_total_ms": null
+  },
+  "comparison": {
+    "baseline_median_ms": 0.7302074999984143,
+    "threshold_ms": 50.0,
+    "flags": [
+      "request_errors"
+    ],
+    "latency_assessable": false,
+    "note": "Loopback application response time, not WAN RTT or packet loss; DNS bypassed."
+  }
+}
+
+exit_status=0
+
+$ node lab/query-dns.cjs
+DNS server 127.0.0.1:15353 | query orders.test. IN A
+orders.test. 30 IN A 127.0.0.1
+
+exit_status=0
+
+$ curl --noproxy * --connect-timeout 2 --max-time 5 --silent --show-error --include --resolve orders.test:8765:127.0.0.1 --write-out 
+http_code=%{http_code}
+ http://orders.test:8765/health
+HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.13.5
+Date: Tue, 01 Dec 2026 10:27:45 GMT
+Content-Type: application/json
+Content-Length: 46
+
+{"status":"degraded","service":"order-entry"}
+
+http_code=200
+
+exit_status=0
+
+$ ss -4ltn sport = :8765
+State  Recv-Q Send-Q Local Address:Port Peer Address:Port
+LISTEN 0      0          127.0.0.1:8765      0.0.0.0:*   
+
+exit_status=0
+
+$ /opt/pyvenv/bin/python tools/latency_probe.py --samples 10 --output /mnt/data/Network_Diagnostics_Final/evidence/final_retest/degraded.json --baseline /mnt/data/Network_Diagnostics_Final/evidence/final_retest/healthy.json
+{
+  "target": "http://orders.test:8765/health (explicit loopback mapping)",
+  "utc": "2026-12-01T10:27:46.254497+00:00",
+  "measurements": [
+    {
+      "tcp_ms": 0.5012769999979128,
+      "headers_ms": 1.1800719999968123,
+      "total_ms": 1.2110979999988558,
+      "http_status": 200,
+      "health": "degraded",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.4779310000060377,
+      "headers_ms": 0.9652869999996483,
+      "total_ms": 0.998207000009188,
+      "http_status": 200,
+      "health": "degraded",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.3980009999935419,
+      "headers_ms": 0.7842640000035317,
+      "total_ms": 0.8124769999966475,
+      "http_status": 200,
+      "health": "degraded",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.3936640000006264,
+      "headers_ms": 0.9834850000061124,
+      "total_ms": 1.0145319999992353,
+      "http_status": 200,
+      "health": "degraded",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.3344149999975343,
+      "headers_ms": 0.703392000005465,
+      "total_ms": 0.7323260000049459,
+      "http_status": 200,
+      "health": "degraded",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.2815850000104092,
+      "headers_ms": 0.7431519999983038,
+      "total_ms": 0.7709740000052534,
+      "http_status": 200,
+      "health": "degraded",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.34870700000055876,
+      "headers_ms": 0.9476509999899463,
+      "total_ms": 0.9996799999925088,
+      "http_status": 200,
+      "health": "degraded",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.2722509999983913,
+      "headers_ms": 0.6891310000014528,
+      "total_ms": 0.7162320000020372,
+      "http_status": 200,
+      "health": "degraded",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.12765300000694424,
+      "headers_ms": 0.588278000009268,
+      "total_ms": 0.6165009999961057,
+      "http_status": 200,
+      "health": "degraded",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.13348199999541066,
+      "headers_ms": 0.496239000000287,
+      "total_ms": 0.523169999993911,
+      "http_status": 200,
+      "health": "degraded",
+      "error": null
+    }
+  ],
+  "summary": {
+    "samples": 10,
+    "completed": 10,
+    "healthy": 0,
+    "errors": 0,
+    "nonhealthy_responses": 10,
+    "median_tcp_ms": 0.34156099999904654,
+    "median_total_ms": 0.7917255000009504,
+    "p95_total_ms": 1.2110979999988558
+  },
+  "comparison": {
+    "baseline_median_ms": 0.7302074999984143,
+    "threshold_ms": 50.0,
+    "flags": [
+      "nonhealthy_http_or_body"
+    ],
+    "latency_assessable": true,
+    "note": "Loopback application response time, not WAN RTT or packet loss; DNS bypassed."
+  }
+}
+
+exit_status=0
+
+$ node lab/query-dns.cjs
+DNS server 127.0.0.1:15353 | query orders.test. IN A
+orders.test. 30 IN A 127.0.0.1
+
+exit_status=0
+
+$ curl --noproxy * --connect-timeout 2 --max-time 5 --silent --show-error --include --resolve orders.test:8765:127.0.0.1 --write-out 
+http_code=%{http_code}
+ http://orders.test:8765/health
+HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.13.5
+Date: Tue, 01 Dec 2026 10:27:47 GMT
+Content-Type: application/json
+Content-Length: 40
+
+{"status":"ok","service":"order-entry"}
+
+http_code=200
+
+exit_status=0
+
+$ ss -4ltn sport = :8765
+State  Recv-Q Send-Q Local Address:Port Peer Address:Port
+LISTEN 0      0          127.0.0.1:8765      0.0.0.0:*   
+
+exit_status=0
+
+$ /opt/pyvenv/bin/python tools/latency_probe.py --samples 10 --output /mnt/data/Network_Diagnostics_Final/evidence/final_retest/slow.json --baseline /mnt/data/Network_Diagnostics_Final/evidence/final_retest/healthy.json
+{
+  "target": "http://orders.test:8765/health (explicit loopback mapping)",
+  "utc": "2026-12-01T10:27:50.223029+00:00",
+  "measurements": [
+    {
+      "tcp_ms": 0.3126120000018773,
+      "headers_ms": 203.61501000000715,
+      "total_ms": 203.68061900001067,
+      "http_status": 200,
+      "health": "ok",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.34769500000209064,
+      "headers_ms": 201.15196100000787,
+      "total_ms": 201.23738000000913,
+      "http_status": 200,
+      "health": "ok",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.2843399999932217,
+      "headers_ms": 201.34140099999343,
+      "total_ms": 201.42709999998942,
+      "http_status": 200,
+      "health": "ok",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.31075999999075066,
+      "headers_ms": 201.1360609999997,
+      "total_ms": 201.30453599999498,
+      "http_status": 200,
+      "health": "ok",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.279673000008529,
+      "headers_ms": 201.22784600000898,
+      "total_ms": 201.30680500000153,
+      "http_status": 200,
+      "health": "ok",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.3370899999879384,
+      "headers_ms": 201.09915299998704,
+      "total_ms": 201.19246399998758,
+      "http_status": 200,
+      "health": "ok",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.2825469999976349,
+      "headers_ms": 201.26668900000766,
+      "total_ms": 201.36300400000096,
+      "http_status": 200,
+      "health": "ok",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.37259299999448103,
+      "headers_ms": 201.63765099999864,
+      "total_ms": 201.72536299999422,
+      "http_status": 200,
+      "health": "ok",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.3358270000006769,
+      "headers_ms": 201.23490500000685,
+      "total_ms": 201.3181510000095,
+      "http_status": 200,
+      "health": "ok",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.3064630000011448,
+      "headers_ms": 201.1103580000082,
+      "total_ms": 201.15872100001297,
+      "http_status": 200,
+      "health": "ok",
+      "error": null
+    }
+  ],
+  "summary": {
+    "samples": 10,
+    "completed": 10,
+    "healthy": 10,
+    "errors": 0,
+    "nonhealthy_responses": 0,
+    "median_tcp_ms": 0.31168599999631397,
+    "median_total_ms": 201.3124780000055,
+    "p95_total_ms": 203.68061900001067
+  },
+  "comparison": {
+    "baseline_median_ms": 0.7302074999984143,
+    "threshold_ms": 50.0,
+    "flags": [
+      "elevated_response_latency"
+    ],
+    "latency_assessable": true,
+    "note": "Loopback application response time, not WAN RTT or packet loss; DNS bypassed."
+  }
+}
+
+exit_status=0
+
+$ node lab/query-dns.cjs
+DNS server 127.0.0.1:15353 | query orders.test. IN A
+orders.test. 30 IN A 127.0.0.1
+
+exit_status=0
+
+$ curl --noproxy * --connect-timeout 2 --max-time 5 --silent --show-error --include --resolve orders.test:8765:127.0.0.1 --write-out 
+http_code=%{http_code}
+ http://orders.test:8765/health
+HTTP/1.0 200 OK
+Server: BaseHTTP/0.6 Python/3.13.5
+Date: Tue, 01 Dec 2026 10:27:51 GMT
+Content-Type: application/json
+Content-Length: 40
+
+{"status":"ok","service":"order-entry"}
+
+http_code=200
+
+exit_status=0
+
+$ ss -4ltn sport = :8765
+State  Recv-Q Send-Q Local Address:Port Peer Address:Port
+LISTEN 0      0          127.0.0.1:8765      0.0.0.0:*   
+
+exit_status=0
+
+$ /opt/pyvenv/bin/python tools/latency_probe.py --samples 10 --output /mnt/data/Network_Diagnostics_Final/evidence/final_retest/recovery.json --baseline /mnt/data/Network_Diagnostics_Final/evidence/final_retest/healthy.json
+{
+  "target": "http://orders.test:8765/health (explicit loopback mapping)",
+  "utc": "2026-12-01T10:27:52.200536+00:00",
+  "measurements": [
+    {
+      "tcp_ms": 0.2511089999899241,
+      "headers_ms": 0.8586259999958656,
+      "total_ms": 0.8916459999994686,
+      "http_status": 200,
+      "health": "ok",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.16767300000708474,
+      "headers_ms": 0.6409470000079409,
+      "total_ms": 0.6758600000011938,
+      "http_status": 200,
+      "health": "ok",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.3403230000031954,
+      "headers_ms": 0.7737080000111973,
+      "total_ms": 0.849232000007305,
+      "http_status": 200,
+      "health": "ok",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.27988200000095276,
+      "headers_ms": 0.7016990000039414,
+      "total_ms": 0.7334369999938417,
+      "http_status": 200,
+      "health": "ok",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.29534600000147293,
+      "headers_ms": 1.7434020000024475,
+      "total_ms": 1.7891109999936816,
+      "http_status": 200,
+      "health": "ok",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.3067429999958904,
+      "headers_ms": 0.7452250000028471,
+      "total_ms": 0.7762120000052164,
+      "http_status": 200,
+      "health": "ok",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.27569599998855665,
+      "headers_ms": 0.6925449999926059,
+      "total_ms": 0.7226009999925509,
+      "http_status": 200,
+      "health": "ok",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.1623149999971929,
+      "headers_ms": 0.5806570000004285,
+      "total_ms": 0.6109419999944521,
+      "http_status": 200,
+      "health": "ok",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.1609129999877723,
+      "headers_ms": 0.6493709999944031,
+      "total_ms": 0.6852749999950447,
+      "http_status": 200,
+      "health": "ok",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.14636100000586794,
+      "headers_ms": 0.5682179999979553,
+      "total_ms": 0.5986139999976103,
+      "http_status": 200,
+      "health": "ok",
+      "error": null
+    }
+  ],
+  "summary": {
+    "samples": 10,
+    "completed": 10,
+    "healthy": 10,
+    "errors": 0,
+    "nonhealthy_responses": 0,
+    "median_tcp_ms": 0.26340249998924037,
+    "median_total_ms": 0.7280189999931963,
+    "p95_total_ms": 1.7891109999936816
+  },
+  "comparison": {
+    "baseline_median_ms": 0.7302074999984143,
+    "threshold_ms": 50.0,
+    "flags": [],
+    "latency_assessable": true,
+    "note": "Loopback application response time, not WAN RTT or packet loss; DNS bypassed."
+  }
+}
+
+exit_status=0
+

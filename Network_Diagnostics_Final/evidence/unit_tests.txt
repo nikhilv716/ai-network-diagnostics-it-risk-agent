@@ -1,0 +1,11 @@
+test_baseline (test_latency.TestLatency.test_baseline) ... ok
+test_degraded (test_latency.TestLatency.test_degraded) ... ok
+test_normal (test_latency.TestLatency.test_normal) ... ok
+test_percentile (test_latency.TestLatency.test_percentile) ... ok
+test_refusal (test_latency.TestLatency.test_refusal) ... ok
+test_slow (test_latency.TestLatency.test_slow) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.000s
+
+OK

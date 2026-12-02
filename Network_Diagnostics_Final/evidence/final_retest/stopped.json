@@ -1,0 +1,105 @@
+{
+  "target": "http://orders.test:8765/health (explicit loopback mapping)",
+  "utc": "2026-12-01T10:27:44.553772+00:00",
+  "measurements": [
+    {
+      "tcp_ms": null,
+      "headers_ms": null,
+      "total_ms": null,
+      "http_status": null,
+      "health": null,
+      "error": "ConnectionRefusedError: [Errno 111] Connection refused"
+    },
+    {
+      "tcp_ms": null,
+      "headers_ms": null,
+      "total_ms": null,
+      "http_status": null,
+      "health": null,
+      "error": "ConnectionRefusedError: [Errno 111] Connection refused"
+    },
+    {
+      "tcp_ms": null,
+      "headers_ms": null,
+      "total_ms": null,
+      "http_status": null,
+      "health": null,
+      "error": "ConnectionRefusedError: [Errno 111] Connection refused"
+    },
+    {
+      "tcp_ms": null,
+      "headers_ms": null,
+      "total_ms": null,
+      "http_status": null,
+      "health": null,
+      "error": "ConnectionRefusedError: [Errno 111] Connection refused"
+    },
+    {
+      "tcp_ms": null,
+      "headers_ms": null,
+      "total_ms": null,
+      "http_status": null,
+      "health": null,
+      "error": "ConnectionRefusedError: [Errno 111] Connection refused"
+    },
+    {
+      "tcp_ms": null,
+      "headers_ms": null,
+      "total_ms": null,
+      "http_status": null,
+      "health": null,
+      "error": "ConnectionRefusedError: [Errno 111] Connection refused"
+    },
+    {
+      "tcp_ms": null,
+      "headers_ms": null,
+      "total_ms": null,
+      "http_status": null,
+      "health": null,
+      "error": "ConnectionRefusedError: [Errno 111] Connection refused"
+    },
+    {
+      "tcp_ms": null,
+      "headers_ms": null,
+      "total_ms": null,
+      "http_status": null,
+      "health": null,
+      "error": "ConnectionRefusedError: [Errno 111] Connection refused"
+    },
+    {
+      "tcp_ms": null,
+      "headers_ms": null,
+      "total_ms": null,
+      "http_status": null,
+      "health": null,
+      "error": "ConnectionRefusedError: [Errno 111] Connection refused"
+    },
+    {
+      "tcp_ms": null,
+      "headers_ms": null,
+      "total_ms": null,
+      "http_status": null,
+      "health": null,
+      "error": "ConnectionRefusedError: [Errno 111] Connection refused"
+    }
+  ],
+  "summary": {
+    "samples": 10,
+    "completed": 0,
+    "healthy": 0,
+    "errors": 10,
+    "nonhealthy_responses": 0,
+    "median_tcp_ms": null,
+    "median_total_ms": null,
+    "p95_total_ms": null
+  },
+  "comparison": {
+    "baseline_median_ms": 0.7302074999984143,
+    "threshold_ms": 50.0,
+    "flags": [
+      "request_errors"
+    ],
+    "latency_assessable": false,
+    "note": "Loopback application response time, not WAN RTT or packet loss; DNS bypassed."
+  }
+}

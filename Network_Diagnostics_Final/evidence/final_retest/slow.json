@@ -1,0 +1,105 @@
+{
+  "target": "http://orders.test:8765/health (explicit loopback mapping)",
+  "utc": "2026-12-01T10:27:50.223029+00:00",
+  "measurements": [
+    {
+      "tcp_ms": 0.3126120000018773,
+      "headers_ms": 203.61501000000715,
+      "total_ms": 203.68061900001067,
+      "http_status": 200,
+      "health": "ok",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.34769500000209064,
+      "headers_ms": 201.15196100000787,
+      "total_ms": 201.23738000000913,
+      "http_status": 200,
+      "health": "ok",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.2843399999932217,
+      "headers_ms": 201.34140099999343,
+      "total_ms": 201.42709999998942,
+      "http_status": 200,
+      "health": "ok",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.31075999999075066,
+      "headers_ms": 201.1360609999997,
+      "total_ms": 201.30453599999498,
+      "http_status": 200,
+      "health": "ok",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.279673000008529,
+      "headers_ms": 201.22784600000898,
+      "total_ms": 201.30680500000153,
+      "http_status": 200,
+      "health": "ok",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.3370899999879384,
+      "headers_ms": 201.09915299998704,
+      "total_ms": 201.19246399998758,
+      "http_status": 200,
+      "health": "ok",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.2825469999976349,
+      "headers_ms": 201.26668900000766,
+      "total_ms": 201.36300400000096,
+      "http_status": 200,
+      "health": "ok",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.37259299999448103,
+      "headers_ms": 201.63765099999864,
+      "total_ms": 201.72536299999422,
+      "http_status": 200,
+      "health": "ok",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.3358270000006769,
+      "headers_ms": 201.23490500000685,
+      "total_ms": 201.3181510000095,
+      "http_status": 200,
+      "health": "ok",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.3064630000011448,
+      "headers_ms": 201.1103580000082,
+      "total_ms": 201.15872100001297,
+      "http_status": 200,
+      "health": "ok",
+      "error": null
+    }
+  ],
+  "summary": {
+    "samples": 10,
+    "completed": 10,
+    "healthy": 10,
+    "errors": 0,
+    "nonhealthy_responses": 0,
+    "median_tcp_ms": 0.31168599999631397,
+    "median_total_ms": 201.3124780000055,
+    "p95_total_ms": 203.68061900001067
+  },
+  "comparison": {
+    "baseline_median_ms": 0.7302074999984143,
+    "threshold_ms": 50.0,
+    "flags": [
+      "elevated_response_latency"
+    ],
+    "latency_assessable": true,
+    "note": "Loopback application response time, not WAN RTT or packet loss; DNS bypassed."
+  }
+}
