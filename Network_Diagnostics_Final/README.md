@@ -8,7 +8,20 @@ A reproducible, loopback-only lab for diagnosing an order-entry health endpoint.
 
 Use Linux with Python 3.9+, Node.js, curl, iproute2 (`ss`), and Codex for the interactive agent demonstration. No third-party Python or Node libraries are required. Use the same Linux environment (including network namespace) for all services and Codex. No real orders or external targets are involved.
 
-From this directory, open three terminals. Terminal 1: `python3 lab/fixture.py dns`. Terminal 2: `python3 lab/fixture.py http`. Wait for both READY messages. Terminal 3: start Codex here and ask it to read `.agents/skills/diagnose-order-entry/SKILL.md`, run all three evidence checks, explain the conclusion and what remains uncertain. Explicitly ask for performance analysis when desired. Do not change the fixture from the diagnostic session.
+### Start the fixtures and select the Skill in Codex
+
+1. Open three terminals in the same Linux environment. In each, change into `Network_Diagnostics_Final`, the folder that contains `lab/`, `tools/` and the hidden `.agents/` directory. When starting from the submission ZIP, extract the whole folder first.
+2. In terminal 1, run `python3 lab/fixture.py dns`. In terminal 2, run `python3 lab/fixture.py http`. Wait for each to print `READY` and leave both running.
+3. In terminal 3, start a signed-in Codex CLI with `codex`. Trust the extracted project if prompted. Open `/skills` and look for `diagnose-order-entry`. In the prompt composer, type `$diagnose-order-entry` and select the matching Skill. If the entry is missing, check the launch directory and that `.agents/skills/diagnose-order-entry/SKILL.md` survived extraction, then restart Codex in that directory.
+4. With the Skill selected, submit the prompt below. The operator can change terminal 2 between runs. Give Codex the same prompt each time so it has to diagnose the current state from measurements.
+
+> $diagnose-order-entry Investigate the current order-entry service. What can I tell the order desk, and what still needs verification?
+
+**How loading works.** Codex discovers the repository Skill from the name and description in its YAML header. The native selection activates the workflow stored in the checked-in file. The short prompt supplies the incident question. The launch directory matters because the repository also contains earlier milestone versions of the Skill. [Codex Skill discovery and invocation](https://developers.openai.com/codex/skills/)
+
+**What the Skill contributes.** First, Codex queries the lab DNS resolver. It then uses a fixed-address curl request so it can examine HTTP independently of name resolution. It reads the full response body and checks the local TCP listener before explaining the business impact. For example, a 200 response with a degraded body establishes that the endpoint answered and reported impairment. Confirming whether an order was accepted would require a transaction result. When asked about performance, Codex uses the custom analyzer to compare repeated measurements with a confirmed healthy baseline.
+
+**How to verify the agent run.** Open the tool calls in the Codex conversation and compare their DNS output, curl body and exit status, and listener row with the diagnosis. For a saved record, capture the native Skill selection and the resulting tool calls and conclusion in the same session. The Python test harness below independently checks the fixture and analyzer. The [submission check](evidence/submission_check/README.md) records which steps were verified in this build.
 
 ## Controlled scenarios
 

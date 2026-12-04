@@ -62,7 +62,7 @@ python3 -m unittest discover -s tests -v
 python3 tests/run_lab.py evidence/my_retest
 ```
 
-For interactive agent testing, follow the final project README and SKILL.md.
+For an interactive diagnosis, start Codex inside `Network_Diagnostics_Final`, open `/skills`, and select `$diagnose-order-entry` in the prompt composer. Ask what the order desk can conclude from the current service state. The [interactive setup](Network_Diagnostics_Final/README.md#start-the-fixtures-and-select-the-skill-in-codex) explains how to start the fixtures, select the Skill, and verify the resulting tool calls.
 
 ## Project History
 

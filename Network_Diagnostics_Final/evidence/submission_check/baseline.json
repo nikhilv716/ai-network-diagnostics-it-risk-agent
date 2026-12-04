@@ -1,0 +1,97 @@
+{
+  "target": "http://orders.test:8765/health (explicit loopback mapping)",
+  "utc": "2026-12-04T04:52:13.604240+00:00",
+  "measurements": [
+    {
+      "tcp_ms": 0.9681089999844517,
+      "headers_ms": 1.518529000009039,
+      "total_ms": 1.5488249999862091,
+      "http_status": 200,
+      "health": "ok",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.31198100001006424,
+      "headers_ms": 0.7642220000150246,
+      "total_ms": 0.7992049999927531,
+      "http_status": 200,
+      "health": "ok",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.2742629999943347,
+      "headers_ms": 0.8254339999780314,
+      "total_ms": 0.8565309999823967,
+      "http_status": 200,
+      "health": "ok",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.26170499998556807,
+      "headers_ms": 0.6817880000085097,
+      "total_ms": 0.7141170000011243,
+      "http_status": 200,
+      "health": "ok",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.30653199999619574,
+      "headers_ms": 0.8271570000033535,
+      "total_ms": 0.8593850000124803,
+      "http_status": 200,
+      "health": "ok",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.28909600001725266,
+      "headers_ms": 0.8676080000213915,
+      "total_ms": 0.9058660000107466,
+      "http_status": 200,
+      "health": "ok",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.3312689999859231,
+      "headers_ms": 0.7620579999922938,
+      "total_ms": 0.8012069999949745,
+      "http_status": 200,
+      "health": "ok",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.319071000006943,
+      "headers_ms": 0.7887989999915135,
+      "total_ms": 0.8207369999979619,
+      "http_status": 200,
+      "health": "ok",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.27918000000681786,
+      "headers_ms": 0.7234699999969507,
+      "total_ms": 0.7623890000161282,
+      "http_status": 200,
+      "health": "ok",
+      "error": null
+    },
+    {
+      "tcp_ms": 0.26397799999244853,
+      "headers_ms": 0.68011499999443,
+      "total_ms": 0.7159090000072865,
+      "http_status": 200,
+      "health": "ok",
+      "error": null
+    }
+  ],
+  "summary": {
+    "samples": 10,
+    "completed": 10,
+    "healthy": 10,
+    "errors": 0,
+    "nonhealthy_responses": 0,
+    "median_tcp_ms": 0.2978140000067242,
+    "median_total_ms": 0.8109719999964682,
+    "p95_total_ms": 1.5488249999862091
+  },
+  "comparison": null
+}
